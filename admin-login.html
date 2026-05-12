@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+
+<style>
+body{
+  background:#0a0014;
+  color:white;
+  font-family:sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.box{
+  background:#1a0a2e;
+  padding:40px;
+  border-radius:20px;
+  width:320px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:16px;
+  border:none;
+  border-radius:10px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#7c3aed;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Admin Login</h2>
+
+<input type="text" id="user" placeholder="Username">
+
+<input type="password" id="pass" placeholder="Password">
+
+<button id="loginBtn">Login</button>
+
+</div>
+
+<script>
+
+document.getElementById('loginBtn').onclick = async () => {
+
+  const username = document.getElementById('user').value;
+  const password = document.getElementById('pass').value;
+
+  try{
+
+    const res = await fetch(
+      'http://localhost:3000/api/admin-login',
+      {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+          username,
+          password
+        })
+      }
+    );
+
+    const data = await res.json();
+
+    if(data.success){
+
+      localStorage.setItem(
+        'adminAuth',
+        data.token
+      );
+
+      window.location.href = '/admin.html';
+
+    }else{
+      alert('Wrong username or password');
+    }
+
+  }catch(err){
+    alert('Server error');
+  }
+
+};
+
+</script>
+
+</body>
+</html>
